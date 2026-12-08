@@ -1,0 +1,18 @@
+{
+  "name": "Pocket Town",
+  "short_name": "Pocket Town",
+  "description": "An open-world cozy life-sim indie game. Explore, fish, catch bugs, adopt pets, and decorate your dream home!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7dd3fc",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
