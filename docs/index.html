@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Pocket Town — Open-World Cozy Life Sim</title>
+<title>Pocket Town — 3D Open-World Cozy Life Sim</title>
 <meta name="description" content="Explore Town Plaza, Sunset Beach, Cozy Forest, and My Home. Fish, catch bugs, adopt pets, and decorate your house!">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,20 +17,20 @@
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #0f172a;
+    background: #0b1324;
   }
   .shell {
     position: relative; width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at center, #1e3a5f 0%, #0b1324 100%);
+    background: radial-gradient(circle at center, #1e3a5f 0%, #09101d 100%);
   }
   .game-frame {
     position: relative; width: 100%; max-width: 540px; height: 100%; max-height: 980px;
-    overflow: hidden; background: #86efac;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden; background: #2c4a30;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
   }
   @media (min-width: 600px) {
-    .game-frame { height: 94vh; border-radius: 28px; border: 2px solid rgba(255,255,255,0.18); }
+    .game-frame { height: 94vh; border-radius: 28px; border: 2px solid rgba(255,255,255,0.2); }
   }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
@@ -41,23 +41,24 @@
   .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .pill {
     pointer-events: auto;
-    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-    padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #0f172a;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #0f172a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
   }
   .zone-row { display: flex; gap: 6px; overflow-x: auto; pointer-events: auto; padding-bottom: 2px; }
   .zone-btn {
-    border: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
-    background: rgba(255,255,255,0.88); color: #1e293b; cursor: pointer; white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border: none; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 800;
+    background: rgba(255,255,255,0.9); color: #1e293b; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.16);
   }
-  .zone-btn.active { background: #2563eb; color: #fff; }
+  .zone-btn.active { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
 
   .toast {
-    position: absolute; top: calc(106px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.88); color: #fff; padding: 8px 16px; border-radius: 999px;
+    position: absolute; top: calc(112px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9); color: #fff; padding: 8px 16px; border-radius: 999px;
     font-size: 13px; font-weight: 700; z-index: 20; white-space: nowrap;
     pointer-events: none; opacity: 0; transition: opacity 0.2s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   }
   .toast.show { opacity: 1; }
 
@@ -66,32 +67,32 @@
     z-index: 15; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
   }
   .joystick {
-    pointer-events: auto; position: relative; width: 112px; height: 112px; border-radius: 50%;
-    background: rgba(255,255,255,0.28); border: 2px solid rgba(255,255,255,0.65);
-    backdrop-filter: blur(4px); touch-action: none;
+    pointer-events: auto; position: relative; width: 114px; height: 114px; border-radius: 50%;
+    background: rgba(255,255,255,0.28); border: 2px solid rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px); touch-action: none;
   }
   .joy-knob {
     position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; border-radius: 50%;
-    transform: translate(-50%, -50%); background: rgba(255,255,255,0.92);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.25); pointer-events: none;
+    transform: translate(-50%, -50%); background: rgba(255,255,255,0.95);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.28); pointer-events: none;
   }
   .actions { pointer-events: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
   .act-btn {
     border: none; border-radius: 999px; padding: 13px 22px; font-size: 15px; font-weight: 800;
-    background: #2563eb; color: #fff; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
   }
-  .act-btn.warn { background: #ef4444; animation: pulse 0.6s infinite alternate; }
-  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+  .act-btn.warn { background: linear-gradient(135deg, #f43f5e, #e11d48); animation: pulse 0.55s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
   .menu-row { display: flex; gap: 6px; }
   .menu-btn {
-    border: none; border-radius: 14px; padding: 8px 10px; font-size: 12px; font-weight: 800;
-    background: rgba(255,255,255,0.92); color: #0f172a; cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+    border: none; border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 800;
+    background: rgba(255,255,255,0.94); color: #0f172a; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   }
 
   .modal-bg {
-    position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,0.48);
+    position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,0.52);
     display: none; align-items: flex-end; justify-content: center;
   }
   .modal-bg.open { display: flex; }
@@ -163,6 +164,26 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+// Preload 2.5D & 3D Game Art Assets
+const IMG_SRC = {
+  plaza: "map-plaza.jpg",
+  beach: "map-beach.jpg",
+  forest: "map-forest.jpg",
+  home: "map-home.jpg",
+  p_default: "p-default.png",
+  p_straw: "p-straw.png",
+  p_crown: "p-crown.png",
+  pet_dog: "pet-dog.png",
+  npc_mayor: "npc-mayor.png",
+  furn_sofa: "furn-sofa.png"
+};
+const IMGS = {};
+for (const [k, src] of Object.entries(IMG_SRC)) {
+  const img = new Image();
+  img.src = src;
+  IMGS[k] = img;
+}
+
 const WORLD_W = 1200, WORLD_H = 900;
 const FISH_LIST = [
   { id: "crucian", name: "Crucian Carp", emoji: "🐟", rarity: "Common", price: 18, minRod: 1 },
@@ -180,52 +201,46 @@ const BUG_LIST = [
   { id: "beetle", name: "Stag Beetle", emoji: "🪲", rarity: "Epic", price: 115 }
 ];
 const COSTUMES = [
-  { id: "default", name: "Casual Tee", hat: "", color: "#3b82f6", price: 0 },
-  { id: "straw", name: "Beach Straw Hat", hat: "👒", color: "#f59e0b", price: 70 },
-  { id: "cap", name: "Street Cap", hat: "🧢", color: "#ef4444", price: 90 },
-  { id: "wizard", name: "Wizard Hat", hat: "🧙", color: "#10b981", price: 180 },
-  { id: "crown", name: "Royal Crown", hat: "👑", color: "#8b5cf6", price: 300 }
+  { id: "default", name: "Blue Hoodie", sprite: "p_default", price: 0 },
+  { id: "straw", name: "Summer Straw Hat", sprite: "p_straw", price: 70 },
+  { id: "crown", name: "Royal Crown Cape", sprite: "p_crown", price: 240 }
 ];
 const PETS = [
-  { id: "dog", name: "Sunny Puppy", emoji: "🐶", price: 120, desc: "+10% sell price" },
-  { id: "cat", name: "Cream Kitty", emoji: "🐱", price: 150, desc: "Cute companion" },
-  { id: "bunny", name: "Clover Bunny", emoji: "🐰", price: 180, desc: "Hops along" },
-  { id: "dragon", name: "Pocket Dragon", emoji: "🐉", price: 450, desc: "Mythic buddy!" }
+  { id: "dog", name: "Sunny Puppy", emoji: "🐶", sprite: "pet_dog", price: 120, desc: "+10% sell price" },
+  { id: "dragon", name: "Pocket Dragon", emoji: "🐉", sprite: null, price: 380, desc: "Mythic buddy!" }
 ];
 const FURNITURE = [
-  { id: "plant", name: "Monstera Pot", emoji: "🪴", price: 45 },
-  { id: "lamp", name: "Star Lamp", emoji: "🏮", price: 65 },
-  { id: "bed", name: "Cozy Bed", emoji: "🛏️", price: 80 },
-  { id: "sofa", name: "Mint Sofa", emoji: "🛋️", price: 95 },
-  { id: "tv", name: "Retro TV", emoji: "📺", price: 130 },
-  { id: "arcade", name: "Arcade Machine", emoji: "🕹️", price: 240 }
+  { id: "sofa", name: "Mint Cozy Sofa", emoji: "🛋️", sprite: "furn_sofa", price: 85 },
+  { id: "plant", name: "Monstera Pot", emoji: "🪴", sprite: null, price: 45 },
+  { id: "lamp", name: "Star Lamp", emoji: "🏮", sprite: null, price: 65 },
+  { id: "bed", name: "Cozy Bed", emoji: "🛏️", sprite: null, price: 90 },
+  { id: "arcade", name: "Arcade Machine", emoji: "🕹️", sprite: null, price: 220 }
 ];
 
 const NPCS = [
-  { id: "mayor", name: "Mayor Pip", emoji: "🦉", zone: "plaza", x: 540, y: 340, line: "Welcome to Pocket Town! Fish at the beach, catch bugs in the forest, and decorate My Home!" },
-  { id: "mina", name: "Mina Shop", emoji: "🦊", zone: "plaza", x: 340, y: 450, line: "Tap Shop to buy outfits, pets, furniture, and better fishing rods!" },
-  { id: "finn", name: "Capt. Finn", emoji: "🦭", zone: "beach", x: 580, y: 420, line: "Walk onto the wooden pier and cast your line!" },
-  { id: "leo", name: "Ranger Leo", emoji: "🐻", zone: "forest", x: 580, y: 440, line: "Get close to bugs and tap Catch!" }
+  { id: "mayor", name: "Mayor Pip", emoji: "🦉", sprite: "npc_mayor", zone: "plaza", x: 580, y: 580, line: "Welcome to Pocket Town! Explore the beach & forest, catch rare creatures, and build your dream home!" },
+  { id: "finn", name: "Capt. Finn", emoji: "🦭", sprite: null, zone: "beach", x: 560, y: 420, line: "Walk onto the wooden pier and cast your line!" },
+  { id: "leo", name: "Ranger Leo", emoji: "🐻", sprite: null, zone: "forest", x: 580, y: 440, line: "Walk near glowing bugs and tap Catch!" }
 ];
 
 const load = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-let state = load("pt_pwa_v1", {
+let state = load("pt_pwa_v2", {
   coins: 120, rodLevel: 1, bag: [], dex: [],
   ownedCostumes: ["default"], costume: "default",
   ownedPets: [], pet: null,
-  ownedFurniture: ["plant"],
-  placed: [{ uid: "p0", id: "plant", x: 500, y: 360 }]
+  ownedFurniture: ["sofa"],
+  placed: [{ uid: "p0", id: "sofa", x: 560, y: 430 }]
 });
 
 let zone = "plaza";
-let player = { x: 600, y: 480, vx: 0, vy: 0, flip: false, walkT: 0 };
-let petPos = { x: 560, y: 500 };
+let player = { x: 600, y: 500, flip: false, walkT: 0 };
+let petPos = { x: 545, y: 520, flip: false };
 let joy = { dx: 0, dy: 0 };
 let keys = {};
 let bugs = [];
-let fishState = "idle"; // idle | waiting | bite
+let fishState = "idle";
 let placingId = null;
 
 function spawnBugs() {
@@ -263,24 +278,19 @@ function updateHUD() {
   document.getElementById("hud-dex").textContent = `📖 ${state.dex.length}/11`;
   document.getElementById("hud-rod").textContent = `🎣 Lv.${state.rodLevel}`;
   document.getElementById("btn-bag").textContent = `🎒 Bag (${state.bag.length})`;
-  save("pt_pwa_v1", state);
+  save("pt_pwa_v2", state);
 }
 
 function renderZones() {
   const row = document.getElementById("zone-row");
   row.innerHTML = "";
-  [
-    ["plaza", "⛲ Plaza"],
-    ["beach", "🏖️ Beach"],
-    ["forest", "🌲 Forest"],
-    ["home", "🏠 My Home"]
-  ].forEach(([id, label]) => {
+  [["plaza", "⛲ Plaza"], ["beach", "🏖️ Beach"], ["forest", "🌲 Forest"], ["home", "🏠 My Home"]].forEach(([id, label]) => {
     const b = document.createElement("button");
     b.className = `zone-btn ${zone === id ? "active" : ""}`;
     b.textContent = label;
     b.onclick = () => {
       zone = id; fishState = "idle"; placingId = null;
-      player.x = 600; player.y = 480; petPos = { x: 560, y: 500 };
+      player.x = 600; player.y = 500; petPos = { x: 545, y: 520, flip: false };
       renderZones(); renderCtxAction();
     };
     row.appendChild(b);
@@ -290,11 +300,10 @@ function renderZones() {
 function renderCtxAction() {
   const box = document.getElementById("ctx-action");
   box.innerHTML = "";
-  const npc = NPCS.find(n => n.zone === zone && Math.hypot(n.x - player.x, n.y - player.y) < 95);
+  const npc = NPCS.find(n => n.zone === zone && Math.hypot(n.x - player.x, n.y - player.y) < 105);
   if (npc) {
     const b = document.createElement("button");
-    b.className = "act-btn";
-    b.style.background = "#f59e0b";
+    b.className = "act-btn"; b.style.background = "#f59e0b";
     b.textContent = `💬 Talk to ${npc.name}`;
     b.onclick = () => showToast(npc.line);
     box.appendChild(b);
@@ -307,13 +316,13 @@ function renderCtxAction() {
     box.appendChild(b);
   } else if (zone === "forest") {
     const b = document.createElement("button");
-    b.className = "act-btn"; b.style.background = "#10b981";
+    b.className = "act-btn"; b.style.background = "linear-gradient(135deg, #10b981, #059669)";
     b.textContent = "🕸️ Catch Bug";
     b.onclick = handleCatchBug;
     box.appendChild(b);
   } else if (zone === "home") {
     const b = document.createElement("button");
-    b.className = "act-btn"; b.style.background = "#8b5cf6";
+    b.className = "act-btn"; b.style.background = "linear-gradient(135deg, #8b5cf6, #6d28d9)";
     b.textContent = "🪑 Place Decor";
     b.onclick = () => openModal("home");
     box.appendChild(b);
@@ -345,7 +354,7 @@ function handleFish() {
 }
 
 function handleCatchBug() {
-  const near = bugs.find(b => Math.hypot(b.x - player.x, b.y - player.y) < 105);
+  const near = bugs.find(b => Math.hypot(b.x - player.x, b.y - player.y) < 110);
   if (!near) { showToast("Walk closer to a glowing bug!"); return; }
   state.bag.push({ uid: "b" + Date.now(), name: near.name, emoji: near.emoji, price: near.price });
   if (!state.dex.includes(near.id)) state.dex.push(near.id);
@@ -398,6 +407,16 @@ function getCam(vw, vh) {
   };
 }
 
+function drawSprite(img, x, y, w, h, flip = false, bob = 0) {
+  if (!img || !img.complete || img.naturalWidth === 0) return false;
+  ctx.save();
+  ctx.translate(x, y - bob);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(img, -w / 2, -h, w, h);
+  ctx.restore();
+  return true;
+}
+
 let lastT = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
@@ -411,104 +430,119 @@ function loop(now) {
   const len = Math.hypot(dx, dy);
   if (len > 1) { dx /= len; dy /= len; }
 
-  if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+  const moving = Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05;
+  if (moving) {
     if (dx < -0.1) player.flip = true; else if (dx > 0.1) player.flip = false;
-    player.walkT += dt * 12;
-    const sp = 210 * dt;
-    const minX = zone === "home" ? 310 : 70, maxX = zone === "home" ? 890 : WORLD_W - 70;
-    const minY = zone === "home" ? 250 : 100, maxY = zone === "home" ? 670 : WORLD_H - 100;
+    player.walkT += dt * 13;
+    const sp = 215 * dt;
+    const minX = zone === "home" ? 240 : 70, maxX = zone === "home" ? 960 : WORLD_W - 70;
+    const minY = zone === "home" ? 260 : 100, maxY = zone === "home" ? 760 : WORLD_H - 90;
     player.x = Math.max(minX, Math.min(maxX, player.x + dx * sp));
     player.y = Math.max(minY, Math.min(maxY, player.y + dy * sp));
-    petPos.x += (player.x - 38 - petPos.x) * 0.12;
-    petPos.y += (player.y + 14 - petPos.y) * 0.12;
+
+    const targetPetX = player.x + (player.flip ? 55 : -55);
+    const targetPetY = player.y + 12;
+    petPos.flip = targetPetX < petPos.x;
+    petPos.x += (targetPetX - petPos.x) * 0.11;
+    petPos.y += (targetPetY - petPos.y) * 0.11;
     renderCtxAction();
   }
 
-  // Draw
   const vw = frame.clientWidth, vh = frame.clientHeight;
   const cam = getCam(vw, vh);
   ctx.clearRect(0, 0, vw, vh);
   ctx.save();
   ctx.translate(cam.x, cam.y);
 
-  // Ground
-  ctx.fillStyle = zone === "plaza" ? "#9ae6b4" : zone === "beach" ? "#fde68a" : zone === "forest" ? "#68d391" : "#fef3c7";
-  ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+  // 2.5D Map Background
+  const bgImg = IMGS[zone];
+  if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+    ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
+  } else {
+    ctx.fillStyle = "#86efac";
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+  }
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
-  if (zone === "plaza") {
-    ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.beginPath(); ctx.roundRect(350, 260, 500, 360, 40); ctx.fill();
-    ctx.font = "56px sans-serif";
-    ctx.fillText("⛲", 600, 410);
-    ctx.fillText("🏪", 260, 240);
-    ctx.fillText("🏠", 850, 240);
-    ctx.fillText("🌳", 180, 640);
-    ctx.fillText("🌺", 970, 620);
-  } else if (zone === "beach") {
-    ctx.fillStyle = "#38bdf8";
-    ctx.fillRect(0, 620, WORLD_W, 280);
-    ctx.fillStyle = "#b45309";
-    ctx.fillRect(555, 520, 90, 170);
-    ctx.font = "54px sans-serif";
-    ctx.fillText("🌴", 240, 260);
-    ctx.fillText("🏖️", 900, 270);
-    if (fishState !== "idle") {
-      ctx.font = "28px sans-serif";
-      ctx.fillText(fishState === "bite" ? "❗" : "🔴", 600, 720 + Math.sin(now * 0.01) * 4);
-    }
-  } else if (zone === "forest") {
-    ctx.font = "54px sans-serif";
-    ctx.fillText("🌲", 200, 210); ctx.fillText("🌳", 920, 210);
-    ctx.fillText("🍄", 210, 660); ctx.fillText("🌲", 920, 660);
+  // Zone elements
+  if (zone === "beach" && fishState !== "idle") {
+    ctx.font = "30px sans-serif";
+    ctx.fillText(fishState === "bite" ? "❗" : "🔴", 600, 690 + Math.sin(now * 0.01) * 5);
+  }
+  if (zone === "forest") {
     bugs.forEach(b => {
-      const bob = Math.sin(now * 0.005 + b.phase) * 6;
+      const bob = Math.sin(now * 0.005 + b.phase) * 7;
+      ctx.fillStyle = "rgba(255, 250, 180, 0.45)";
+      ctx.beginPath(); ctx.arc(b.x, b.y + bob, 18, 0, Math.PI * 2); ctx.fill();
       ctx.font = "30px sans-serif";
       ctx.fillText(b.emoji, b.x, b.y + bob);
     });
-  } else if (zone === "home") {
-    ctx.fillStyle = "#fef9c3";
-    ctx.strokeStyle = "#d97706";
-    ctx.lineWidth = 10;
-    ctx.beginPath(); ctx.roundRect(290, 220, 620, 470, 24); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#92400e"; ctx.font = "bold 16px sans-serif";
-    ctx.fillText("🏡 My Sweet Home", 600, 250);
+  }
+  if (zone === "home") {
     state.placed.forEach(pf => {
       const m = FURNITURE.find(f => f.id === pf.id);
-      if (m) { ctx.font = "40px sans-serif"; ctx.fillText(m.emoji, pf.x, pf.y); }
+      if (!m) return;
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      ctx.beginPath(); ctx.ellipse(pf.x, pf.y, 34, 12, 0, 0, Math.PI * 2); ctx.fill();
+      if (!m.sprite || !drawSprite(IMGS[m.sprite], pf.x, pf.y + 8, 92, 92)) {
+        ctx.font = "44px sans-serif";
+        ctx.fillText(m.emoji, pf.x, pf.y - 16);
+      }
     });
   }
 
-  // NPCs
+  // Sortable entities by Y for true 2.5D depth!
+  const drawables = [];
+
   NPCS.filter(n => n.zone === zone).forEach(n => {
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.beginPath(); ctx.roundRect(n.x - 42, n.y - 48, 84, 20, 10); ctx.fill();
-    ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px sans-serif";
-    ctx.fillText(n.name, n.x, n.y - 38);
-    ctx.font = "38px sans-serif";
-    ctx.fillText(n.emoji, n.x, n.y);
+    drawables.push({
+      y: n.y,
+      draw: () => {
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.beginPath(); ctx.ellipse(n.x, n.y, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+        if (!n.sprite || !drawSprite(IMGS[n.sprite], n.x, n.y + 4, 86, 86)) {
+          ctx.font = "42px sans-serif"; ctx.fillText(n.emoji, n.x, n.y - 22);
+        }
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.beginPath(); ctx.roundRect(n.x - 44, n.y - 98, 88, 22, 11); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px sans-serif";
+        ctx.fillText(n.name, n.x, n.y - 87);
+      }
+    });
   });
 
-  // Pet
   if (state.pet) {
     const p = PETS.find(x => x.id === state.pet);
-    if (p) { ctx.font = "28px sans-serif"; ctx.fillText(p.emoji, petPos.x, petPos.y); }
+    if (p) {
+      drawables.push({
+        y: petPos.y,
+        draw: () => {
+          const petBob = moving ? Math.abs(Math.sin(player.walkT + 1)) * 5 : Math.sin(now * 0.004) * 2;
+          ctx.fillStyle = "rgba(0,0,0,0.2)";
+          ctx.beginPath(); ctx.ellipse(petPos.x, petPos.y, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+          if (!p.sprite || !drawSprite(IMGS[p.sprite], petPos.x, petPos.y + 4, 64, 64, petPos.flip, petBob)) {
+            ctx.font = "30px sans-serif"; ctx.fillText(p.emoji, petPos.x, petPos.y - 16 - petBob);
+          }
+        }
+      });
+    }
   }
 
-  // Player
   const cos = COSTUMES.find(c => c.id === state.costume) || COSTUMES[0];
-  const bounce = (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) ? Math.abs(Math.sin(player.walkT)) * 5 : 0;
-  ctx.fillStyle = "rgba(0,0,0,0.2)";
-  ctx.beginPath(); ctx.ellipse(player.x, player.y + 18, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = cos.color;
-  ctx.beginPath(); ctx.roundRect(player.x - 13, player.y - 2 - bounce, 26, 20, 8); ctx.fill();
-  ctx.fillStyle = "#fde68a";
-  ctx.beginPath(); ctx.arc(player.x, player.y - 16 - bounce, 17, 0, Math.PI * 2); ctx.fill();
-  ctx.font = "22px sans-serif";
-  ctx.fillText("😊", player.x, player.y - 15 - bounce);
-  if (cos.hat) { ctx.font = "22px sans-serif"; ctx.fillText(cos.hat, player.x, player.y - 35 - bounce); }
+  drawables.push({
+    y: player.y,
+    draw: () => {
+      const bob = moving ? Math.abs(Math.sin(player.walkT)) * 7 : Math.sin(now * 0.003) * 2;
+      ctx.fillStyle = "rgba(0,0,0,0.26)";
+      ctx.beginPath(); ctx.ellipse(player.x, player.y, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+      drawSprite(IMGS[cos.sprite], player.x, player.y + 5, 92, 92, player.flip, bob);
+    }
+  });
+
+  drawables.sort((a, b) => a.y - b.y);
+  drawables.forEach(d => d.draw());
 
   ctx.restore();
   requestAnimationFrame(loop);
@@ -540,7 +574,7 @@ function openModal(type) {
     if (shopTab === "costume") {
       COSTUMES.forEach(c => {
         const owned = state.ownedCostumes.includes(c.id);
-        addRow(c.hat || "👕", c.name, owned ? "Owned" : `${c.price} 🪙`, state.costume === c.id ? "Equipped" : owned ? "Wear" : "Buy", () => {
+        addRow("👕", c.name, owned ? "Owned" : `${c.price} 🪙`, state.costume === c.id ? "Equipped" : owned ? "Wear" : "Buy", () => {
           if (owned) state.costume = c.id;
           else if (state.coins >= c.price) { state.coins -= c.price; state.ownedCostumes.push(c.id); state.costume = c.id; }
           else return showToast("Not enough coins!");
