@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Pocket Town",
+    "slug": "pocket-town-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#7dd3fc"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ganggeon.pockettown"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#7dd3fc"
+      },
+      "package": "com.ganggeon.pockettown"
+    }
+  }
+}
